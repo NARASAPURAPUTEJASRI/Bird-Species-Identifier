@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="result-section">
+
+    <h2 class="page-heading primary-color centered-heading">Prediction Result</h2>
+
+    <div class="result-card centered-result">
+        
+        <div class="result-image-container">
+            <img src="{{ url_for('uploaded_file', filename=image_path.split('/')[-1]) }}" alt="Uploaded Bird Image" class="result-image">
+        </div>
+
+        <div class="result-details">
+            <h3 class="species-name-heading secondary-color">{{ bird.name }}</h3>
+
+            <div class="detail-item">
+                <span class="detail-label"><i class="fas fa-map-marker-alt"></i> Location:</span>
+                <span class="detail-value">{{ bird.location }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label"><i class="fas fa-seedling"></i> Primary Food:</span>
+                <span class="detail-value">{{ bird.food }}</span>
+            </div>
+            <div class="detail-item speciality">
+                <span class="detail-label"><i class="fas fa-star"></i> Speciality:</span>
+                <span class="detail-value">{{ bird.speciality }}</span>
+            </div>
+        </div>
+
+        <a href="/predict" class="cta-button try-again-button">
+            Try Another Image
+        </a>
+    </div>
+</div>
+
+{% endblock %}

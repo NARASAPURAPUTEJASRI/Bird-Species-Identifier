@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="contact-section">
+    <h2 class="page-heading secondary-color centered-heading"><i class="fas fa-handshake"></i> Get In Touch</h2>
+    <p class="subtitle centered-heading">Have questions or feedback? Send us a message!</p>
+
+    <div class="contact-form-container">
+        {% if success %}
+        <p class="success-msg"><i class="fas fa-check-circle"></i> Your message has been submitted successfully! We will respond shortly.</p>
+        {% endif %}
+
+        <form method="POST" class="pro-form">
+            <div class="form-group">
+                <input type="text" name="name" placeholder="Your Full Name" required>
+            </div>
+            <div class="form-group">
+                <input type="email" name="email" placeholder="Your Email Address" required>
+            </div>
+            <div class="form-group">
+                <textarea name="message" placeholder="Your Message or Query" rows="7" required></textarea>
+            </div>
+            <button type="submit" class="submit-button">Send Message</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero-section centered-hero">
+    <div class="hero-text">
+        <h1 class="page-heading primary-color">Bird Species Identifier</h1>
+        <p class="subtitle">An AI-powered tool to instantly identify bird species from images.</p>
+        <a href="/predict" class="cta-button">
+            Start Identification
+        </a>
+    </div>
+    <div class="hero-image">
+        </div>
+</div>
+
+<div class="section-title centered-heading">
+    <h2 class="secondary-color">Why Use Our Identifier?</h2>
+</div>
+
+<div class="home-cards">
+    <div class="card advantage-card border-card-1">
+        <div class="card-icon"><i class="fas fa-user-friends"></i></div>
+        <h3>Targeted Audience</h3>
+        <p>Helps bird lovers, researchers, and students identify birds instantly with high accuracy.</p>
+    </div>
+
+    <div class="card advantage-card border-card-2">
+        <div class="card-icon"><i class="fas fa-cogs"></i></div>
+        <h3>Fast & Accurate</h3>
+        <p>Simply upload a bird image and our Deep Learning Model predicts the species in seconds.</p>
+    </div>
+
+    <div class="card advantage-card border-card-3">
+        <div class="card-icon"><i class="fas fa-layer-group"></i></div>
+        <h3>Comprehensive Database</h3>
+        <p>Trained on vast diverse bird species classes, offering robust and wide-ranging identification.</p>
+    </div>
+</div>
+<div class="section-title centered-heading">
+    <h2 class="primary-color">Species Gallery</h2>
+</div>
+
+<div class="home-cards bird-gallery">
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/bird2.png') }}" alt="Bird Species Example 1" class="gallery-image">
+        <h3>Himalayan Monal</h3>
+        <p>The Himalayan monal, also called Impeyan monal, is a landfowl native to Himalayan forests and shrublands at elevations of 2,100–4,500 m. It is part of the family Phasianidae and is listed as Least Concern on the IUCN Red List and is the national bird of Nepal.</p>
+    </div>
+
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/bird1.png') }}" alt="Bird Species Example 2" class="gallery-image">
+        <h3>Painted Bunting</h3>
+        <p>The painted bunting is a species of bird in the cardinal family, Cardinalidae. It is native to North America. The bright plumage of the male develops beginning in the second year of life; in the first year, they can be distinguished from the female only by close inspection.</p>
+    </div>
+
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/bird3.png') }}" alt="Bird Species Example 3" class="gallery-image">
+        <h3>Indigo Bunting</h3>
+        <p>The indigo bunting is a small seed-eating bird in the cardinal family, Cardinalidae. It is migratory, ranging from southern Canada to northern Florida during the breeding season, and from southern Florida to northern South America during the winter.</p>
+    </div>
+</div>
+
+{% endblock %}

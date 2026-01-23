@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bird Species Identifier - AI Powered</title> 
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header class="main-header sticky-header">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <a href="/">
+                <i class="fas fa-dove logo-icon"></i> 
+                <span>Bird Identifier</span>
+            </a>
+        </div>
+
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-toggle-label">
+            <span></span>
+        </label>
+
+        <nav class="main-nav">
+            <ul class="nav-links">
+                <li><a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">Home</a></li>
+                <li><a href="/about" class="nav-link {% if request.path == '/about' %}active{% endif %}">About</a></li>
+                <li><a href="/predict" class="nav-link predict-btn {% if request.path == '/predict' %}active{% endif %}">Identify Now</a></li>
+                <li><a href="/contact" class="nav-link {% if request.path == '/contact' %}active{% endif %}">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<div class="content">
+    {% block content %}{% endblock %}
+</div>
+
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-col footer-description">
+            <h4>About Project</h4>
+            <p>An AI-powered platform designed to identify bird species instantly using deep learning. Helping enthusiasts connect with nature through technology.</p>
+        </div>
+
+        <div class="footer-col footer-nav">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About Us</a></li>
+                <li><a href="/predict">Identify</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-col footer-social">
+            <h4>Get In Touch</h4>
+            <div class="contact-links-list">
+                <a href="mailto:info@birdidentifier.com"><i class="fas fa-envelope"></i> Email Us</a>
+                <a href="#" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="#" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-copy">
+        &copy; 2025 Bird Species Identifier — All Rights Reserved
+    </div>
+</footer>
+
+</body> 
+</html>

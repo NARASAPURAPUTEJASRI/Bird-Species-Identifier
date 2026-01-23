@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="predict-section">
+    <h2 class="page-heading secondary-color centered-heading">Identify a Bird Species</h2>
+    <p class="subtitle centered-heading">Upload a clear image of a bird to get an instant prediction.</p>
+
+    <div class="predict-upload-container solid-border">
+        <form action="/predict" method="POST" enctype="multipart/form-data" class="upload-form" id="prediction-form">
+            <label for="image-upload" class="custom-file-upload">
+                 Choose Bird Image
+            </label>
+            <input type="file" name="image" id="image-upload" accept="image/*" required>
+            
+            <button type="submit" class="submit-button identify-button" id="identify-button">
+                Identify Bird
+            </button>
+        </form>
+
+                <div id="loading-spinner" class="loading-indicator hidden">
+            <div class="spinner"></div>
+            <p class="loading-message">Processing image and running prediction... Please wait.</p>
+        </div>
+                <div class="center-content">
+            <p class="upload-tip-styled">Supported formats: JPG, PNG. Max size: 5MB.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Get the form and the loading spinner element
+    const form = document.getElementById('prediction-form');
+    const loadingSpinner = document.getElementById('loading-spinner');
+    const imageUpload = document.getElementById('image-upload');
+    const identifyButton = document.getElementById('identify-button');
+
+    form.addEventListener('submit', function(event) {
+        // Simple check to ensure a file is selected before showing the spinner
+        if (imageUpload.files.length > 0) {
+            // 1. Hide the button (optional, but good UX)
+            identifyButton.style.display = 'none'; 
+            
+            // 2. Show the loading spinner
+            loadingSpinner.classList.remove('hidden');
+
+            // 3. Prevent accidental double-submission
+            identifyButton.disabled = true;
+        } else {
+            // If no file is selected but user somehow bypassed 'required', let the HTML validation handle it
+            // or simply do nothing, letting the form submit if validation passed.
+        }
+    });
+</script>
+
+{% endblock %}
