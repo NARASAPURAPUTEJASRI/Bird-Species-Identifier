@@ -1,4 +1,5 @@
 import os
+from dotenv import load_dotenv
 from flask import Flask, render_template, request, send_from_directory
 from transformers import AutoModelForImageClassification, AutoImageProcessor
 from PIL import Image
@@ -21,7 +22,8 @@ db = client["bird_app"]
 contact_collection = db["contact_queries"]
 
 # ---------------- GEMINI CLIENT -----------------
-gemini_client = genai.Client(api_key="AIzaSyDfGQpSpGg-NZXN2pYK7dfrH_tqc0i6Vhs")  
+load_dotenv()
+gemini_client =  genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 # ---------------- ROUTE TO SERVE UPLOADED IMAGES ----------------
 @app.route('/uploads/<filename>')
