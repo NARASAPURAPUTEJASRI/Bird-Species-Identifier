@@ -8,8 +8,7 @@ from google import genai
 import json
 import re
 
-# ---------------- FLASK APP ----------------
-app = Flask(__name__)  # Keep default static folder for CSS/JS
+app = Flask(__name__) 
 
 # ---------------- MODEL LOADING ----------------
 model_path = "model/bird_classifier"
@@ -22,7 +21,7 @@ db = client["bird_app"]
 contact_collection = db["contact_queries"]
 
 # ---------------- GEMINI CLIENT -----------------
-gemini_client = genai.Client(api_key="AIzaSyDfGQpSpGg-NZXN2pYK7dfrH_tqc0i6Vhs")  # <-- Replace with your key
+gemini_client = genai.Client(api_key="AIzaSyDfGQpSpGg-NZXN2pYK7dfrH_tqc0i6Vhs")  
 
 # ---------------- ROUTE TO SERVE UPLOADED IMAGES ----------------
 @app.route('/uploads/<filename>')
@@ -72,7 +71,7 @@ def predict():
                     contents=prompt
                 )
                 text = response.text.strip()
-                print("RAW GEMINI RESPONSE:", text)  # 🔹 Debug
+                print("RAW GEMINI RESPONSE:", text)  
 
                 try:
                     bird_data = json.loads(text)

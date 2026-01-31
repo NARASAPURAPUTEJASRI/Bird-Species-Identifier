@@ -1,62 +1,62 @@
 {% extends "base.html" %}
 {% block content %}
-
 <div class="about-container">
+
     <h2 class="page-heading secondary-color centered-heading">About the Project</h2>
+
     <p class="about-description">
-        This AI-based system leverages a state-of-the-art Pre-trained deep learning model sourced directly from the Hugging Face Hub. The pre-trained model, which was trained on a dataset covering vast distinct bird species, is optimized for high accuracy.
+        The Bird Species Identifier is an intelligent web-based application designed to assist nature enthusiasts,
+        researchers, and students in recognizing bird species from images. By combining modern deep learning
+        techniques with cloud-powered generative AI, the system delivers both accurate classification and rich
+        biological information in a user-friendly interface.
     </p>
 
     <div class="section-title centered-heading">
-        <h2 class="primary-color"><i class="fas fa-users"></i> Meet Our Team</h2>
+        <h2 class="primary-color">How the System Works</h2>
     </div>
 
-    <div class="team-cards team-row">
-        <div class="card team-member-card">
-            <div class="member-image-container">
-                <img src="{{ url_for('static', filename='images/Tejasri_photo.png') }}" alt="Narasapurapu Tejasri" class="member-image">
-            </div>
-            <h3>Narasapurapu Tejasri</h3>
-            <p class="member-role">Frontend Developer</p>
-            <p class="member-bio">Designed and implemented the responsive web pages for these project using HTML for structure and CSS for styling, focusing on delivering a clean, visually appealing user experience.</p>
+    <div class="about-sections">
+
+        <div class="about-block">
+            <h3>Image Upload & Processing</h3>
+            <p>
+                Users upload a bird photograph through the web interface. The image is automatically resized and
+                normalized using a preprocessing pipeline to match the input requirements of the deep learning model.
+            </p>
         </div>
 
-        <div class="card team-member-card">
-            <div class="member-image-container">
-                <img src="{{ url_for('static', filename='images/Bhavya_photo.jpg') }}" alt="Thutha Bhavyasree" class="member-image">
-            </div>
-            <h3>Thutha Bhavyasree</h3>
-            <p class="member-role">System Integrator</p>
-            <p class="member-bio"></p>Served as system architect,responsible for setting up Flask framework and establishing connection that bind application together.</p>
+        <div class="about-block">
+            <h3>Species Classification</h3>
+            <p>
+                A pre-trained convolutional neural network sourced from the Hugging Face ecosystem analyzes the image
+                and predicts the most probable bird species. This approach ensures fast inference while maintaining
+                high recognition accuracy.
+            </p>
         </div>
-        
-        <div class="card team-member-card">
-            <div class="member-image-container">
-                <img src="{{ url_for('static', filename='images/Kala_photo.jpg') }}" alt="Mondi Satya Kala" class="member-image">
-            </div>
-            <h3>Mondi Satya Kala</h3>
-            <p class="member-role">Data and Model Handler</p>
-            <p class="member-bio">MongoDB Integration, Contact Form Data Management, and Database Connection and also Responsible for selecting the pretrained model for bird species identification.</p>
+
+        <div class="about-block">
+            <h3>Knowledge Enrichment with Generative AI</h3>
+            <p>
+                Once the species is identified, a generative AI service is used to provide additional biological
+                insights such as habitat, diet, lifespan, and notable characteristics, transforming the prediction
+                into an educational experience.
+            </p>
         </div>
-        
-        <div class="card team-member-card">
-            <div class="member-image-container">
-                <img src="{{ url_for('static', filename='images/Deekshi_photo.jpg') }}" alt="Chitturi Deekshitha" class="member-image">
-            </div>
-            <h3>Chitturi Deekshitha</h3>
-            <p class="member-role">Project Documentation Lead</p>
-            <p class="member-bio">Created all essential project deliverables, including the detailed Technical Design Document outlining the Flask routing and ML integration.</p>
-        </div>
-        
-        <div class="card team-member-card">
-            <div class="member-image-container">
-                <img src="{{ url_for('static', filename='images/Nisha_photo.jpg') }}" alt="Shaik Noorinnisa" class="member-image">
-            </div>
-            <h3>Shaik Noorinnisa</h3>
-            <p class="member-role">Data Curator</p>
-            <p class="member-bio">Responsible for identifying, collecting, and organizing all essential resources, primarily the Bird Species Identification Project.Curated image data for project,ensuring sufficient quantity.</p>
-        </div>
+
     </div>
+
+
+    <div class="section-title centered-heading">
+        <h2 class="primary-color">Why This Project Matters</h2>
+    </div>
+
+    <p class="about-description">
+        Accurate bird identification plays an important role in biodiversity monitoring, wildlife conservation,
+        and ecological research. This project demonstrates how artificial intelligence can be applied to real-world
+        environmental challenges while remaining accessible to the general public through a simple web platform.
+    </p>
+
+   
+
 </div>
-
 {% endblock %}
